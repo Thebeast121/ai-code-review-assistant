@@ -1,0 +1,78 @@
+name: review-assistant
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: reviews
+      MYSQL_USER: reviewer
+      # Only containers in this project can reach the database, so a simple default is fine on your own PC.
+      MYSQL_PASSWORD: ${DB_PASSWORD:-reviewer}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck: &mysql-ready
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD -e 'SELECT 1' $$MYSQL_DATABASE"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  backend:
+    build: backend
+    environment:
+      DB_URL: jdbc:mysql://db:3306/reviews
+      DB_USER: reviewer
+      DB_PASSWORD: ${DB_PASSWORD:-reviewer}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_BASE_URL: ${REVIEW_ANTHROPIC_BASE_URL:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${REVIEW_OPENAI_BASE_URL:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6.3-astra}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8080"]
+      interval: 2s
+      retries: 60
+
+  frontend:
+    build: frontend
+    ports:
+      - "127.0.0.1:3000:80" # this computer only
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Used only by: docker compose --profile test run --rm test
+  test-db:
+    profiles: [test]
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: reviews
+      MYSQL_USER: reviewer
+      MYSQL_PASSWORD: reviewer
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    tmpfs: /var/lib/mysql
+    healthcheck: *mysql-ready
+
+  test:
+    profiles: [test]
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /work
+    command: sh -c "cp -r /src/. /work && mvn -B -ntp test"
+    environment:
+      DB_URL: jdbc:mysql://test-db:3306/reviews
+      DB_USER: reviewer
+      DB_PASSWORD: reviewer
+    volumes:
+      - ./backend:/src:ro
+      - maven-cache:/root/.m2
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  maven-cache:

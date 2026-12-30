@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code review</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <form id="form">
+    <h1>Code review</h1>
+
+    <label for="mode">What to review</label>
+    <select id="mode">
+      <option value="paste">Pasted code</option>
+      <option value="changes">Uncommitted changes in a folder</option>
+      <option value="staged">Staged changes in a folder</option>
+      <option value="base">Changes since a branch</option>
+      <option value="files">Every file in a folder</option>
+    </select>
+
+    <div data-modes="changes staged base files">
+      <label for="folder">Folder</label>
+      <input id="folder" type="text" spellcheck="false" placeholder="C:\projects\my-app">
+    </div>
+    <div data-modes="base">
+      <label for="base">Branch or commit</label>
+      <input id="base" type="text" spellcheck="false" placeholder="main">
+    </div>
+    <div data-modes="paste">
+      <label for="name">File name (optional)</label>
+      <input id="name" type="text" spellcheck="false" placeholder="app.py">
+      <label for="code">Code</label>
+      <textarea id="code" rows="16" spellcheck="false"></textarea>
+    </div>
+
+    <label for="focus">Focus (optional)</label>
+    <input id="focus" type="text" placeholder="The new caching logic">
+
+    <label for="effort">Depth</label>
+    <select id="effort">
+      <option value="low">Quick</option>
+      <option value="medium">Standard</option>
+      <option value="high" selected>Thorough</option>
+      <option value="xhigh">Very thorough</option>
+    </select>
+
+    <div class="buttons">
+      <button type="submit" id="run">Review</button>
+      <button type="button" id="preview" class="secondary" data-modes="changes staged base files">List files</button>
+    </div>
+    <p class="note">The code is sent to the Claude API. Files that usually hold secrets, such as .env, are left out.</p>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <p class="empty">The review will appear here.</p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

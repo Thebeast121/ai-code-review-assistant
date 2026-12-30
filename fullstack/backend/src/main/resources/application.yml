@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: review-assistant
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/reviews}
+    username: ${DB_USER:reviewer}
+    password: ${DB_PASSWORD:}
+
+ai:
+  anthropic:
+    api-key: ${ANTHROPIC_API_KEY:}
+    base-url: ${ANTHROPIC_BASE_URL:}
+    model: ${CLAUDE_MODEL:claude-opus-5-5}
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: ${OPENAI_BASE_URL:}
+    model: ${OPENAI_MODEL:gpt-6.3-astra}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code review checklist</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 24px; max-width: 7.5in; color: #000; background: #fff;
+         font: 10pt/1.3 "Segoe UI", Arial, sans-serif; }
+  h1 { font-size: 20pt; line-height: 1.1; margin: 0 0 2pt; }
+  .intro { margin: 0 0 10pt; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt 20pt; margin-bottom: 10pt; }
+  .field { display: flex; align-items: end; gap: 6pt; font-weight: 600; }
+  .field::after { content: ""; flex: 1; border-bottom: 0.75pt solid #000; height: 14pt; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 10.5pt; padding: 7pt 0 2pt; border-bottom: 1pt solid #000; }
+  th.mark { width: 0.48in; text-align: center; font-size: 9pt; }
+  td { padding: 2.6pt 0; border-bottom: 0.5pt solid #bbb; }
+  td.mark { text-align: center; }
+  td.mark::before { content: ""; display: inline-block; width: 10pt; height: 10pt;
+                    border: 1pt solid #000; vertical-align: -1.5pt; }
+  h2 { font-size: 10.5pt; margin: 10pt 0 0; }
+  .line { border-bottom: 0.5pt solid #777; height: 18pt; }
+  .result { display: flex; gap: 22pt; margin-top: 11pt; font-weight: 600; }
+  .result span::before { content: ""; display: inline-block; width: 10pt; height: 10pt;
+                         border: 1pt solid #000; margin-right: 5pt; vertical-align: -1.5pt; }
+  @media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<h1>Code review checklist</h1>
+<p class="intro">Read the code once to understand it, then check each line. Write down every No below, with the file and line number.</p>
+
+<div class="fields">
+  <div class="field">Project</div><div class="field">Date</div>
+  <div class="field">Written by</div><div class="field">Reviewed by</div>
+  <div class="field">Files</div><div class="field">Purpose of the change</div>
+</div>
+
+<table>
+  <tbody>
+    <tr><th scope="col">Does it work?</th><th class="mark" scope="col">Yes</th><th class="mark" scope="col">No</th><th class="mark" scope="col">N/A</th></tr>
+    <tr><td>It runs without errors and does what it is meant to do.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>It handles empty, missing, zero and negative values.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>Loops and lists start and stop in the right place, with none missed or extra.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>The math is right, including units, percentages and rounding.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="4" scope="colgroup">What happens when something goes wrong?</th></tr>
+    <tr><td>Failures show a clear error and are not silently ignored.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>It copes when a file, website or database is unavailable.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>Files and connections are closed, and changes are saved.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>Two people or programs using it at once cannot corrupt the data.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="4" scope="colgroup">Is it safe?</th></tr>
+    <tr><td>No passwords, API keys or private data are written in the code.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>Anything a user types is checked before it is used.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>Database queries use parameters, not text joined together.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>People can only see and change what they are allowed to.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="4" scope="colgroup">Can someone else look after it?</th></tr>
+    <tr><td>Names make sense, and tricky parts are explained.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>There is no unused or copied code left behind.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+    <tr><td>Tests cover the main use and at least one failure.</td><td class="mark"></td><td class="mark"></td><td class="mark"></td></tr>
+  </tbody>
+</table>
+
+<h2>Problems to fix (file, line, what is wrong)</h2>
+<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+
+<div class="result"><div>Result:</div><span>Approved</span><span>Approved after small fixes</span><span>Needs another review</span></div>
+</body>
+</html>
